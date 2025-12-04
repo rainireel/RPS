@@ -1,42 +1,67 @@
 :root {
-    --bg-color: #1a1a2e;
-    --text-color: #e94560;
-    --earth-color: #2ecc71;
-    --water-color: #3498db;
-    --fire-color: #e74c3c;
-    --ui-dark: #16213e;
+    --bg-color: #ffe6eb;
+    /* Light Pink */
+    --text-color: #d63384;
+    /* Deep Pink */
+    --earth-color: #ff8fa3;
+    /* Soft Red/Pink */
+    --water-color: #8ecae6;
+    /* Soft Blue */
+    --fire-color: #ffb7b2;
+    /* Soft Coral */
+    --ui-bg: rgba(255, 255, 255, 0.8);
     --white: #ffffff;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--white);
+    background-image: url('assets/bg.jpg');
+    background-size: cover;
+    /* Or contain/repeat depending on image */
+    background-repeat: repeat;
+    background-position: center;
+    color: var(--text-color);
     font-family: 'Orbitron', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
+    overflow: hidden;
+    /* For floating hearts */
 }
 
 .game-container {
     text-align: center;
     width: 90%;
     max-width: 600px;
+    position: relative;
+    z-index: 10;
+    /* Above hearts */
 }
 
 .scoreboard {
     display: flex;
     justify-content: space-around;
-    background: var(--ui-dark);
+    background: var(--ui-bg);
     padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
     margin-bottom: 30px;
+    border: 2px solid #ffc0cb;
 }
 
-.score-box h2 { font-size: 1rem; color: #888; margin: 0; }
-.score-box p { font-size: 2.5rem; margin: 5px 0 0 0; font-weight: bold; }
+.score-box h2 {
+    font-size: 1rem;
+    color: #ff6b6b;
+    margin: 0;
+}
+
+.score-box p {
+    font-size: 2.5rem;
+    margin: 5px 0 0 0;
+    font-weight: bold;
+    color: var(--text-color);
+}
 
 .battle-arena {
     display: flex;
@@ -44,28 +69,50 @@ body {
     align-items: center;
     gap: 20px;
     margin: 40px 0;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 20px;
 }
 
 .hand {
     font-size: 5rem;
     min-width: 80px;
     transition: transform 0.2s ease;
+    filter: drop-shadow(0 0 10px rgba(255, 192, 203, 0.8));
 }
 
-.shake { animation: shake 0.5s; }
+.shake {
+    animation: shake 0.5s;
+}
 
 @keyframes shake {
-    0% { transform: translateY(0); }
-    25% { transform: translateY(-20px); }
-    50% { transform: translateY(0); }
-    75% { transform: translateY(-20px); }
-    100% { transform: translateY(0); }
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-20px) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(5deg);
+    }
+
+    75% {
+        transform: translateY(-20px) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
 }
 
 .status-message {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     margin-bottom: 20px;
     height: 30px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 #fff;
 }
 
 .controls {
@@ -79,16 +126,66 @@ body {
     font-family: 'Orbitron', sans-serif;
     font-size: 1rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 50px;
+    /* Rounded buttons */
     cursor: pointer;
     color: white;
-    transition: transform 0.1s;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    font-weight: bold;
 }
 
-.btn:active { transform: scale(0.95); }
-.earth { background-color: var(--earth-color); box-shadow: 0 0 10px var(--earth-color); }
-.water { background-color: var(--water-color); box-shadow: 0 0 10px var(--water-color); }
-.fire { background-color: var(--fire-color); box-shadow: 0 0 10px var(--fire-color); }
+.btn:hover {
+    transform: translateY(-3px);
+}
 
-.winner-text { color: #f1c40f; text-shadow: 0 0 10px #f1c40f; }
-.loser-text { color: #95a5a6; }
+.btn:active {
+    transform: scale(0.95);
+}
+
+.earth {
+    background-color: var(--earth-color);
+    box-shadow: 0 4px 10px var(--earth-color);
+}
+
+.water {
+    background-color: var(--water-color);
+    box-shadow: 0 4px 10px var(--water-color);
+}
+
+.fire {
+    background-color: var(--fire-color);
+    box-shadow: 0 4px 10px var(--fire-color);
+}
+
+.winner-text {
+    color: #ff1493;
+    text-shadow: 0 0 10px #ff69b4;
+}
+
+.loser-text {
+    color: #888;
+}
+
+/* Floating Hearts Animation */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    color: #ff69b4;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}

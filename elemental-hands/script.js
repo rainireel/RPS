@@ -29,7 +29,7 @@ function playGame(playerChoice) {
     // Reset to "waiting" fist
     playerHand.textContent = "✊";
     cpuHand.textContent = "✊";
-    statusText.textContent = "Summoning elements...";
+    statusText.textContent = "Summoning love...";
     statusText.className = "status-message";
 
     // Add Shake
@@ -50,6 +50,7 @@ function playGame(playerChoice) {
             playerScore++;
             statusText.textContent = "VICTORY! " + choices[playerChoice].name + " beats " + choices[cpuChoice].name;
             statusText.className = "status-message winner-text";
+            spawnHearts(10); // Burst of hearts on win
         } else if (result === 'cpu') {
             cpuScore++;
             statusText.textContent = "DEFEAT! " + choices[cpuChoice].name + " beats " + choices[playerChoice].name;
@@ -62,3 +63,28 @@ function playGame(playerChoice) {
         cpuScoreEl.textContent = cpuScore;
     }, 500);
 }
+
+// Floating Hearts Animation
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️'; // You can also use 🎀 or 💖
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // 3-5s
+    heart.style.fontSize = Math.random() * 20 + 10 + 'px'; // 10-30px
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+function spawnHearts(amount) {
+    for (let i = 0; i < amount; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+// Start background hearts
+setInterval(createHeart, 500);
